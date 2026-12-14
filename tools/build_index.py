@@ -35,7 +35,7 @@ LEGACY_MAX_BYTES = 512 * 1024
 V2_MIN_APP_VERSION = "0.2.5"
 MAX_ICON_BYTES = 64 * 1024
 EXPIRES_DAYS = 60
-DEFAULT_REPO = "oceansde012/ZephyrGram-Plugins"
+DEFAULT_REPO = "gnsd26/ZephyrGram-Plugins"
 KNOWN_PERMISSIONS = {
     "network.requests", "updates.read", "messages.send", "ui.menu", "internet", "java.raw",
     "ai.complete", "ai.memory", "memory.style", "chat.read", "inline.hook", "media.send",
@@ -305,7 +305,14 @@ def build(repo_dir, prev, repo, sha, now, prev_v2=None, warnings=None):
     for rec in records:
         pid = rec["id"]
         old = prev_v2_by_id.get(pid) or prev_by_id.get(pid)
-        history = list(old["versions"]) if old else []
+        history = [dict(v) for v in old["versions"]] if old else []
+        # A repository migration keeps the Git objects, including historical pins.
+        # Rebuild URLs before signing, even when the version hasn't changed.
+        for version in history:
+            parts = version["url"].split("/")
+            if len(parts) != 9 or not SHA_RE.fullmatch(parts[5]):
+                raise ValueError("%s: invalid historical commit URL" % pid)
+            version["url"] = raw_url(repo, parts[5], "plugins/%s/%s.plugin" % (pid, pid))
         by_code = {v["versionCode"]: v for v in history}
         entry = {
             "version": rec["version"], "versionCode": rec["versionCode"],

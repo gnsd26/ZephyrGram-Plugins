@@ -54,8 +54,8 @@ apps keep working with `index.json`; validation prints a warning for them.
 
 ## How the app updates
 
-- Index: `https://raw.githubusercontent.com/oceansde012/ZephyrGram-Plugins/index/index.json`
-  plus `index.json.sig` (fallback: `cdn.jsdelivr.net/gh/oceansde012/ZephyrGram-Plugins@index/`).
+- Index: `https://raw.githubusercontent.com/gnsd26/ZephyrGram-Plugins/index/index.json`
+  plus `index.json.sig` (fallback: `cdn.jsdelivr.net/gh/gnsd26/ZephyrGram-Plugins@index/`).
 - The app verifies the Ed25519 signature against its built-in public keys, rejects an
   index whose `sequence` is lower than the last seen one, and keeps the cached copy
   (marked stale) when the index is expired. The workflow re-signs weekly; `expires` is
@@ -71,7 +71,7 @@ See [tools/keygen.md](tools/keygen.md). Short version:
 
 ```
 python tools/build_index.py keygen --out C:\secure\zephyr_index_key.pem
-gh secret set INDEX_SIGNING_KEY --repo oceansde012/ZephyrGram-Plugins < C:\secure\zephyr_index_key.pem
+gh secret set INDEX_SIGNING_KEY --repo gnsd26/ZephyrGram-Plugins < C:\secure\zephyr_index_key.pem
 ```
 
 Then paste the printed public key bytes into `PluginRepository.PUBLIC_KEYS` in the app.

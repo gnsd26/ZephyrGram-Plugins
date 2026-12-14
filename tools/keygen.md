@@ -22,10 +22,10 @@ Back up the PEM somewhere safe (password manager). Never commit it.
 ## 2. Store as a GitHub secret
 
 ```
-gh secret set INDEX_SIGNING_KEY --repo oceansde012/ZephyrGram-Plugins < C:\secure\zephyr_index_key.pem
+gh secret set INDEX_SIGNING_KEY --repo gnsd26/ZephyrGram-Plugins < C:\secure\zephyr_index_key.pem
 ```
 
-(PowerShell: `Get-Content -Raw C:\secure\zephyr_index_key.pem | gh secret set INDEX_SIGNING_KEY --repo oceansde012/ZephyrGram-Plugins`)
+(PowerShell: `Get-Content -Raw C:\secure\zephyr_index_key.pem | gh secret set INDEX_SIGNING_KEY --repo gnsd26/ZephyrGram-Plugins`)
 
 ## 3. Put the public key into the app
 

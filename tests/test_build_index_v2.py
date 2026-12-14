@@ -56,6 +56,19 @@ class Base(unittest.TestCase):
 
 
 class BuildBoth(Base):
+    def test_move_store_preserves_history_and_commit_pins(self):
+        self.write("small_one", "1.0.0", 1, 2 * KB)
+        old, old_v2 = self.build()
+        self.write("small_one", "1.1.0", 2, 3 * KB)
+        for index in bi.build(self.root, old, "new/store", "b" * 40, NOW, old_v2):
+            self.assertEqual(index["sequence"], old["sequence"] + 1)
+            versions = index["plugins"][0]["versions"]
+            self.assertEqual([v["url"] for v in versions], [
+                bi.raw_url("new/store", commit, "plugins/small_one/small_one.plugin")
+                for commit in ("b" * 40, SHA)])
+            self.assertEqual(versions[1]["sha256"], old["plugins"][0]["versions"][0]["sha256"])
+        self.assertIn("/o/r/", old_v2["plugins"][0]["versions"][0]["url"])
+
     def test_constants(self):
         self.assertEqual(bi.MAX_PLUGIN_BYTES, 2 * 1024 * 1024)
         self.assertEqual(bi.LEGACY_MAX_BYTES, 512 * 1024)
